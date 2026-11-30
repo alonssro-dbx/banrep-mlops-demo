@@ -70,7 +70,7 @@ for name, model in models.items():
 
         mlflow.log_params({"model_type": name, "n_features": len(feature_cols_all)})
         mlflow.log_metrics({"accuracy": acc, "f1_score": f1, "precision": prec, "recall": rec})
-       from mlflow.models import infer_signature
+        from mlflow.models import infer_signature
         signature = infer_signature(X_train, model.predict(X_train))
         mlflow.sklearn.log_model(model, "model", signature=signature)
 
