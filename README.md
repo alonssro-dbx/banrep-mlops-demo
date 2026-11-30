@@ -17,7 +17,7 @@ Archivos CSV → Bronze (Streaming Tables) → Silver (Materialized View) → Go
 
 1. Clonar este repo como **Git Folder** en tu workspace de Databricks
 2. Abrir `00_setup.sql` y cambiar `<MI_CATALOGO>` por tu catálogo
-3. Ejecutar los notebooks en orden: `00` → `01` → `03` → `04` → `05`
+3. Ejecutar los notebooks en orden: `00` → `01` → `03` → `04` → `05` → `06` → `07`
 4. El notebook `02` se usa como source code de un Lakeflow Pipeline (no ejecutar manualmente)
 
 ## Notebooks
@@ -30,6 +30,8 @@ Archivos CSV → Bronze (Streaming Tables) → Silver (Materialized View) → Go
 | `03_train_model.py` | Python | Entrenar 3 modelos con MLflow |
 | `04_register_and_serve.py` | Python | Registrar modelo + crear Serving Endpoint |
 | `05_test_endpoint.py` | Python | Probar el endpoint con datos de ejemplo |
+| `06_batch_predictions.py` | Python | Generar predicciones batch y guardar en Gold |
+| `07_create_genie_agent.py` | Python | Crear Genie Agent sobre tablas Gold |
 
 ## Pipeline Automatizado (opcional)
 
