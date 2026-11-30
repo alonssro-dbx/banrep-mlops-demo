@@ -45,26 +45,26 @@ print(f"\nCreando endpoint '{endpoint_name}'...")
 try:
     w.serving_endpoints.create(
         name=endpoint_name,
-        config=EndpointCoreConfigInput(
-            served_entities=[ServedEntityInput(
-                entity_name=model_name,
-                entity_version=registered_model.version,
-                scale_to_zero_enabled=True,
-                workload_size="Small"
-            )]
-        )
+        config={
+            "served_entities": [{
+                "entity_name": model_name,
+                "entity_version": str(registered_model.version),
+                "scale_to_zero_enabled": True,
+                "workload_size": "Small"
+            }]
+        }
     )
 except Exception as e:
     if "already exists" in str(e):
         print("Endpoint ya existe, actualizando...")
         w.serving_endpoints.update_config(
             name=endpoint_name,
-            served_entities=[ServedEntityInput(
-                entity_name=model_name,
-                entity_version=registered_model.version,
-                scale_to_zero_enabled=True,
-                workload_size="Small"
-            )]
+            served_entities=[{
+                "entity_name": model_name,
+                "entity_version": str(registered_model.version),
+                "scale_to_zero_enabled": True,
+                "workload_size": "Small"
+            }]
         )
     else:
         raise e
