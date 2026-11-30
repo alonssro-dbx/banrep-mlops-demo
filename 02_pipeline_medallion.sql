@@ -28,7 +28,7 @@ FLOW INSERT BY NAME
     current_timestamp() AS _ingestion_timestamp,
     _metadata.file_name AS _source_file
   FROM STREAM read_files(
-    '/Volumes/${bundle.target}/bronze/landing_zone/transactions/',
+    '/Volumes/mlops_demo_catalog/bronze/landing_zone/transactions/',
     format => 'csv',
     header => true
   );
@@ -46,7 +46,7 @@ FLOW INSERT BY NAME
     current_timestamp() AS _ingestion_timestamp,
     _metadata.file_name AS _source_file
   FROM STREAM read_files(
-    '/Volumes/${bundle.target}/bronze/landing_zone/customers/',
+    '/Volumes/mlops_demo_catalog/bronze/landing_zone/customers/',
     format => 'csv',
     header => true
   );
@@ -62,7 +62,7 @@ FLOW INSERT BY NAME
     CAST(supplierID AS BIGINT) AS supplierID,
     current_timestamp() AS _ingestion_timestamp
   FROM STREAM read_files(
-    '/Volumes/${bundle.target}/bronze/landing_zone/franchises/',
+    '/Volumes/mlops_demo_catalog/bronze/landing_zone/franchises/',
     format => 'csv',
     header => true
   );
@@ -78,7 +78,7 @@ FLOW INSERT BY NAME
     approved,
     current_timestamp() AS _ingestion_timestamp
   FROM STREAM read_files(
-    '/Volumes/${bundle.target}/bronze/landing_zone/suppliers/',
+    '/Volumes/mlops_demo_catalog/bronze/landing_zone/suppliers/',
     format => 'csv',
     header => true
   );
