@@ -2,7 +2,6 @@
 -- 00_setup.sql
 -- Crear catálogo (opcional) y schemas para Medallion Architecture
 -- ============================================
-CREATE CATALOG IF NOT EXISTS mlops_demo_catalog;
 -- ⚠️ CONFIGURACIÓN: Cambiar el nombre del catálogo
 -- Opción A: Usar el catálogo default de tu workspace
 --   Ejecuta: SELECT current_catalog();  para ver cuál es
@@ -10,7 +9,7 @@ CREATE CATALOG IF NOT EXISTS mlops_demo_catalog;
 -- CREATE CATALOG IF NOT EXISTS mi_demo_catalog;
 
 -- 👇 CAMBIAR AQUÍ: poner el nombre de tu catálogo
-USE CATALOG <MI_CATALOGO>;
+USE CATALOG "mlops_demo_catalog";
 
 -- Crear los 3 schemas de la Medallion Architecture
 CREATE SCHEMA IF NOT EXISTS bronze

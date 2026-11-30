@@ -4,7 +4,7 @@
 # ============================================
 
 # 👇 CAMBIAR AQUÍ: poner el nombre de tu catálogo
-CATALOG = "<MI_CATALOGO>"
+CATALOG = "mlops_demo_catalog"
 
 import mlflow
 from mlflow import MlflowClient
@@ -37,41 +37,52 @@ client.set_registered_model_alias(
     name=model_name, alias="champion", version=registered_model.version
 )
 
-# --- Crear Serving Endpoint ---
-w = WorkspaceClient()
+# --- Crear Serving Endpoint via REST API ---
+import requests, json, time
+
+token = dbutils.notebook.entry_point.getDbutils().notebook().getContext().apiToken().get()
+host = spark.conf.get("spark.databricks.workspaceUrl")
 endpoint_name = "bakehouse-high-value-predictor"
 
-print(f"\nCreando endpoint '{endpoint_name}'...")
-try:
-    w.serving_endpoints.create(
-        name=endpoint_name,
-        config={
-            "served_entities": [{
-                "entity_name": model_name,
-                "entity_version": str(registered_model.version),
-                "scale_to_zero_enabled": True,
-                "workload_size": "Small"
-            }]
-        }
+payload = {
+    "name": endpoint_name,
+    "config": {
+        "served_entities": [{
+            "entity_name": model_name,
+            "entity_version": str(registered_model.version),
+            "scale_to_zero_enabled": True,
+            "workload_size": "Small"
+        }]
+    }
+}
+
+print(f"Creando endpoint '{endpoint_name}'...")
+resp = requests.post(
+    f"https://{host}/api/2.0/serving-endpoints",
+    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+    json=payload
+)
+
+if resp.status_code == 200:
+    print("✅ Endpoint creado!")
+elif "already exists" in resp.text:
+    print("Endpoint ya existe, actualizando...")
+    resp = requests.put(
+        f"https://{host}/api/2.0/serving-endpoints/{endpoint_name}/config",
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={"served_entities": payload["config"]["served_entities"]}
     )
-except Exception as e:
-    if "already exists" in str(e):
-        print("Endpoint ya existe, actualizando...")
-        w.serving_endpoints.update_config(
-            name=endpoint_name,
-            served_entities=[{
-                "entity_name": model_name,
-                "entity_version": str(registered_model.version),
-                "scale_to_zero_enabled": True,
-                "workload_size": "Small"
-            }]
-        )
-    else:
-        raise e
+else:
+    print(f"Error: {resp.status_code} - {resp.text}")
 
 # Esperar
+print("\nEsperando que esté READY...")
 for i in range(30):
-    state = str(w.serving_endpoints.get(name=endpoint_name).state.ready)
+    r = requests.get(
+        f"https://{host}/api/2.0/serving-endpoints/{endpoint_name}",
+        headers={"Authorization": f"Bearer {token}"}
+    )
+    state = r.json().get("state", {}).get("ready", "UNKNOWN")
     print(f"  Estado: {state} ({(i+1)*20}s)")
     if state == "READY":
         print(f"\n🚀 Endpoint LISTO!")

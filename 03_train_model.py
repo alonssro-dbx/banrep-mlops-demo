@@ -6,7 +6,7 @@
 # dbutils.library.restartPython()
 
 # 👇 CAMBIAR AQUÍ: poner el nombre de tu catálogo
-CATALOG = "<MI_CATALOGO>"
+CATALOG = "mlops_demo_catalog"
 
 import mlflow
 import mlflow.sklearn

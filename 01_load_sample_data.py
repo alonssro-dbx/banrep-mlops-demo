@@ -5,7 +5,7 @@
 # ============================================
 
 # 👇 CAMBIAR AQUÍ: poner el nombre de tu catálogo
-CATALOG = "<MI_CATALOGO>"
+CATALOG = "mlops_demo_catalog"
 
 landing_path = f"/Volumes/{CATALOG}/bronze/landing_zone"
 
