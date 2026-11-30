@@ -42,3 +42,8 @@ Para automatizar el flujo completo:
    - Tarea 1: Pipeline (refresh datos)
    - Tarea 2: Notebook `03` + `04` (reentrenar modelo)
 3. Configurar trigger: **File arrival** en el Volume landing_zone
+
+## Extensión: ML Causal
+
+La carpeta [`causal_ml/`](causal_ml/README.md) extiende esta demo para estimar el efecto causal
+de una campaña de marketing con DoWhy y EconML, siguiendo la misma estructura de notebooks `00` → `07`.
